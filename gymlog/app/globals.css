@@ -1,0 +1,53 @@
+@import "tailwindcss";
+
+@theme {
+  --color-accent: #c6f432;
+  --color-accent-dim: #9fc21f;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body {
+  background: #0b0c0e;
+  color: #e7e9ec;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* number inputs without spinners */
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+@utility card {
+  @apply rounded-2xl border border-white/[0.07] bg-[#15171b];
+}
+@utility btn {
+  @apply inline-flex items-center justify-center gap-1.5 rounded-xl px-4 py-2.5 text-sm font-semibold transition active:scale-[0.98] disabled:opacity-40;
+}
+@utility btn-primary {
+  @apply btn bg-accent text-black hover:bg-accent-dim;
+}
+@utility btn-ghost {
+  @apply btn bg-white/[0.06] text-zinc-100 hover:bg-white/10;
+}
+@utility btn-danger {
+  @apply btn bg-rose-500/15 text-rose-300 hover:bg-rose-500/25;
+}
+@utility input {
+  @apply w-full rounded-xl border border-white/10 bg-black/30 px-3 py-2.5 text-sm text-zinc-100 outline-none placeholder:text-zinc-500 focus:border-accent/60;
+}
+@utility label {
+  @apply mb-1 block text-xs font-medium uppercase tracking-wide text-zinc-400;
+}
+@utility chip {
+  @apply inline-flex items-center rounded-full px-2 py-0.5 text-[11px] font-medium;
+}
